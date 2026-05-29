@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jsleak"
+version = "0.1.0"
+description = "Extract hardcoded secrets and hidden endpoints from a target's JavaScript - bug bounty recon."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Rashad Bakirov", email = "rashadbakirov@gmail.com" }]
+keywords = ["security", "bug-bounty", "recon", "secrets", "javascript", "osint"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = [
+    "httpx>=0.27,<1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.21"]
+
+[project.scripts]
+jsleak = "jsleak.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/rashadbakirov/jsleak"
+Issues = "https://github.com/rashadbakirov/jsleak/issues"
+
+[tool.setuptools.packages.find]
+include = ["jsleak*"]
